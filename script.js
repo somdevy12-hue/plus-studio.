@@ -86,42 +86,42 @@ if (reduce || !('IntersectionObserver' in window)) {
 
 const PORTFOLIO = [
   {
-    title: 'Best Video',
+    title: 'Master AI',
     url: 'https://youtube.com/shorts/H8udFMnnOlA?feature=share',
     thumb: 'images/image 1 portfolio.png'
   },
   {
-    title: 'Best Video',
+    title: 'Master AI',
     url: 'https://youtube.com/shorts/BVJbbavypHg?feature=share',
     thumb: 'images/image 2 portfolio.png'
   },
   {
-    title: 'Best Video',
+    title: 'GuppShupp AI',
     url: 'https://youtube.com/shorts/DikrGMCxcSM?feature=share',
     thumb: 'images/image 3 portfolio.png'
   },
   {
-    title: 'Best Video',
+    title: 'Youtube Short P.Ad',
     url: 'https://youtube.com/shorts/BeYLAI1eivs?feature=share',
     thumb: 'images/image 4 portfolio.png'
   },
   {
-    title: 'Best Video',
+    title: 'Product AD',
     url: 'https://youtube.com/shorts/RDMWIqyU4eU?feature=share',
     thumb: 'images/image 5 portfolio.png'
   },
   {
-    title: 'Best Video',
+    title: 'Product Compare',
     url: 'https://youtube.com/shorts/0kvOEkhd6uM?feature=share',
     thumb: 'images/image 6 portfolio.png'
   },
   {
-    title: 'Best Video',
+    title: 'SpeakX AI',
     url: 'https://youtube.com/shorts/gy2KreJmXA0?feature=share',
     thumb: 'images/image 7 portfoliio.png'
   },
   {
-    title: 'Best Video',
+    title: 'Product Compare Only AI',
     url: 'videos/video long 1 portfolio.mp4',
     thumb: 'images/long image 1 portfolio.png',
     wide: true
