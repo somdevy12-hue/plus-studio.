@@ -87,37 +87,37 @@ if (reduce || !('IntersectionObserver' in window)) {
 const PORTFOLIO = [
   {
     title: 'Best Video',
-    url: 'videos/video 1 portfolio.mp4',
+    url: 'https://youtube.com/shorts/H8udFMnnOlA?feature=share',
     thumb: 'images/image 1 portfolio.png'
   },
   {
     title: 'Best Video',
-    url: 'videos/video 2 portfolio.mp4',
+    url: 'https://youtube.com/shorts/BVJbbavypHg?feature=share',
     thumb: 'images/image 2 portfolio.png'
   },
   {
     title: 'Best Video',
-    url: 'videos/video 3 portfolio.mp4',
+    url: 'https://youtube.com/shorts/DikrGMCxcSM?feature=share',
     thumb: 'images/image 3 portfolio.png'
   },
   {
     title: 'Best Video',
-    url: 'videos/video 4 portfolio.mp4',
+    url: 'https://youtube.com/shorts/BeYLAI1eivs?feature=share',
     thumb: 'images/image 4 portfolio.png'
   },
   {
     title: 'Best Video',
-    url: 'videos/video 5 portfolio.mp4',
+    url: 'https://youtube.com/shorts/RDMWIqyU4eU?feature=share',
     thumb: 'images/image 5 portfolio.png'
   },
   {
     title: 'Best Video',
-    url: 'videos/video 6 portfolio.mp4',
+    url: 'https://youtube.com/shorts/0kvOEkhd6uM?feature=share',
     thumb: 'images/image 6 portfolio.png'
   },
   {
     title: 'Best Video',
-    url: 'videos/video 7 portfolio.mp4',
+    url: 'https://youtube.com/shorts/gy2KreJmXA0?feature=share',
     thumb: 'images/image 7 portfoliio.png'
   },
   {
@@ -139,10 +139,27 @@ function esc(s) {
 
 function openVideo(url, poster, wide) {
   vb.className = wide ? 'wide' : '';
-  vb.innerHTML = '<video src="' + esc(url) + '" poster="' + esc(poster || '') +
-    '" controls autoplay playsinline preload="auto"></video>';
+  const youtubeMatch = String(url).match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/);
+  if (youtubeMatch) {
+    const embedUrl = 'https://www.youtube-nocookie.com/embed/' + youtubeMatch[1] + '?autoplay=1&playsinline=1&rel=0';
+    vb.innerHTML = '<iframe src="' + embedUrl + '" title="YouTube video player" ' +
+      'allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>';
+  } else {
+    vb.innerHTML = '<video src="' + esc(encodeURI(url)) + '" poster="' + esc(encodeURI(poster || '')) +
+      '" controls autoplay muted playsinline preload="metadata"></video>';
+  }
   if (dlg.showModal) dlg.showModal();
   else dlg.setAttribute('open', '');
+
+  const video = vb.querySelector('video');
+  if (!video) return;
+  video.load();
+  video.play().catch(() => {
+    // Browsers may block autoplay even for muted videos; the native controls remain usable.
+  });
+  video.addEventListener('error', () => {
+    vb.innerHTML = '<p class="video-error">This video could not be loaded. Please try another video or open the site through a local web server.</p>';
+  });
 }
 
 document.querySelectorAll('.stage .ph').forEach(button => {

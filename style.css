@@ -737,6 +737,17 @@ details[open] {
     background: #000;
 }
 
+#vb .video-error {
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 32px;
+    text-align: center;
+    color: var(--ink);
+    background: #000;
+}
+
 @keyframes fade-up {
     from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
